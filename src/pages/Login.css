@@ -1,0 +1,208 @@
+/* === Fondo marrón artístico === */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+
+  /* Gradiente animado en tonos café */
+  background: linear-gradient(
+    -45deg,
+    var(--sienna),
+    var(--ochre),
+    var(--umber),
+    var(--rust)
+  );
+  background-size: 400% 400%;
+  animation: coffeeFlow 18s ease infinite;
+
+  font-family: 'Playfair Display', serif;
+  color: var(--obsidian);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animación fluida entre marrones */
+@keyframes coffeeFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Overlay de grano artístico */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.04; /* más sutil que el anterior */
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.65' numOctaves='3' /%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+/* Fondo fluido tipo lámpara de lava */
+@keyframes lavaBackground {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.login-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* antes 0.8rem → más compacto */
+  margin-bottom: 1rem; /* antes 1.5rem → más cerca de los inputs */
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* antes 1.2rem → más aire entre correo y contraseña */
+  width: 100%;
+  max-width: 360px;
+  padding: 2.5rem 2rem; /* un poco más alto */
+  border-radius: 14px;
+  background: var(--bone);
+  box-shadow: 0 6px 20px var(--shadow);
+  border: 1px solid var(--glow);
+  z-index: 2;
+}
+
+
+.login-title .line1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 400;
+  background: linear-gradient(135deg, var(--bone), var(--ochre));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-title .line2 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-style: italic;
+  background: linear-gradient(135deg, var(--amber), var(--rust));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 25px var(--glow));
+}
+.login-logo {
+  max-height: clamp(90px, 12vh, 180px);
+  width: 120px;
+  object-fit: contain;
+  pointer-events: none;
+}
+.login-container input {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ochre);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+  background: var(--linen);
+  outline: none;
+  transition: all 0.2s ease;
+  color: var(--obsidian);
+}
+
+.login-container input:focus {
+  border-color: var(--amber);
+  background: #fff;
+  box-shadow: 0 0 8px var(--glow);
+}
+
+.login-container button {
+  background: linear-gradient(135deg, var(--rust), var(--amber));
+  color: var(--bone);
+  padding: 0.9rem 1rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px var(--glow);
+}
+
+.polaroid {
+  position: absolute;
+  background: white;
+  padding: 0.5rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  border: 1px solid #ddd;
+  transform: rotate(-3deg);
+  transition: transform 0.3s ease;
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hover efecto: se eleva */
+.polaroid:hover {
+  transform: scale(1.05) rotate(0deg);
+  z-index: 10;
+}
+
+/* Distintas posiciones y tamaños */
+.polaroid1 {
+  top: 10%;
+  left: 5%;
+  width: 120px;
+  transform: rotate(-6deg);
+}
+.polaroid2 {
+  bottom: 15%;
+  left: 10%;
+  width: 160px;
+  transform: rotate(8deg);
+}
+.polaroid3 {
+  top: 20%;
+  right: 8%;
+  width: 140px;
+  transform: rotate(-10deg);
+}
+.polaroid4 {
+  bottom: 10%;
+  right: 12%;
+  width: 180px;
+  transform: rotate(5deg);
+}
